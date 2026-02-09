@@ -8,12 +8,32 @@ Les k premiers éléments de nums doivent être ceux conservés.
 */
 
 function removeElement(nums, val) {
-  // TODO : écrire ton code ici
+  let k = 0;
+
+  for(i = 0; i < nums.length; i++){
+    if(nums[i] !== val){
+      nums[k] = nums[i]
+      k++
+    }
+  }
+  nums.length = k
+
+  return k
 }
 
-// --------------------
-// Tests (au moins 3)
-// --------------------
+
+let t4 = [2, 2, 2]
+console.log(removeElement(t4, 2))
+console.log(t4)
+
+let t5 = [1, 4, 8]
+console.log(removeElement(t5, 3))
+console.log(t5)
+
+let t6 = [5, 7, 8, 9, 6, 1, 5]
+console.log(removeElement(t6, 5))
+console.log(t6)
+
 let t1 = [3, 2, 2, 3];
 console.log(removeElement(t1, 3)); // attendu: 2
 console.log(t1); // attendu: commence par [2,2,...]
