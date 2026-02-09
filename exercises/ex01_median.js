@@ -11,7 +11,33 @@ Rappel :
 */
 
 function findMedianSortedArrays(nums1, nums2) {
-  // TODO : écrire ton code ici
+   const fusion = [];
+  let i = 0;
+  let j = 0;
+
+  while (i < nums1.length || j < nums2.length) {
+    if (j >= nums2.length) {
+      fusion.push(nums1[i]);
+      i++;
+    } else if (i >= nums1.length) {
+      fusion.push(nums2[j]);
+      j++;
+    } else if (nums1[i] <= nums2[j]) {
+      fusion.push(nums1[i]);
+      i++;
+    } else {
+      fusion.push(nums2[j]);
+      j++;
+    }
+  }
+
+  const n = fusion.length;
+
+  if (n % 2 !== 0) {
+    return fusion[Math.floor(n / 2)];
+  }
+
+  return (fusion[n / 2 - 1] + fusion[n / 2]) / 2;// TODO : écrire ton code ici
 }
 
 // --------------------
