@@ -11,7 +11,21 @@ Rappel :
 */
 
 function findMedianSortedArrays(nums1, nums2) {
-  // TODO : écrire ton code ici
+  let allNumbers = nums1.concat(nums2);
+
+  allNumbers.sort(function(a, b) {
+    return a - b;
+  });
+
+  let length = allNumbers.length;
+  let med = Math.floor(length / 2);
+
+  if (length % 2 !== 0) {
+
+    return allNumbers[med];
+  } else {
+    return (allNumbers[med - 1] + allNumbers[med]) / 2;
+  }
 }
 
 // --------------------
