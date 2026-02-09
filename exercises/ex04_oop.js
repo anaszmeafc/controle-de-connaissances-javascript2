@@ -17,18 +17,25 @@ class Book {
     this.#isBorrowed = false;
   }
 
-  borrow() {
-    // TODO : si déjà emprunté -> false
-    // sinon marquer emprunté -> true
+  borrow() { 
+    // si déjà emprunté -> false 
+    if (this.#isBorrowed) { 
+      return false; 
+    } 
+    // sinon marquer emprunté -> true 
+    this.#isBorrowed = true; 
+    return true; 
+  } 
+  
+  returnBook() { 
+    // remettre non emprunté et retourner true 
+    this.#isBorrowed = false; 
+    return true; 
   }
-
-  returnBook() {
-    // TODO : remettre non emprunté et retourner true
-  }
-
-  isBorrowed() {
-    // TODO : retourner true/false
-  }
+  
+  isBorrowed() { 
+    // retourner true/false 
+    return this.#isBorrowed; }
 }
 
 class User {
@@ -37,12 +44,20 @@ class User {
     this.borrowedCount = 0;
   }
 
-  borrow(book) {
-    // TODO :
-    // - appeler book.borrow()
-    // - si true : borrowedCount++ et return true
-    // - sinon return false
+ borrow(book) {
+  // appeler book.borrow()
+  const result = book.borrow();
+
+  // si true : borrowedCount++ et return true
+  if (result) {
+    this.borrowedCount= this.borrowedCount+1;
+    return true;
   }
+
+  // sinon return false
+  return false;
+}
+
 }
 
 class Librarian extends User {
