@@ -11,8 +11,20 @@ Rappel :
 */
 
 function findMedianSortedArrays(nums1, nums2) {
-  // TODO : écrire ton code ici
+  const merged = nums1.concat(nums2);
+
+  merged.sort((a, b) => a - b);
+
+  const n = merged.length;
+  const mid = Math.floor(n / 2);
+
+  if (n % 2 !== 0) {
+    return merged[mid];
+  }
+
+  return (merged[mid - 1] + merged[mid]) / 2;
 }
+
 
 // --------------------
 // Tests (au moins 3)
