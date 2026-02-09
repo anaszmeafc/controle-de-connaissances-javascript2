@@ -7,9 +7,18 @@ Retourner k = nombre d'éléments restants.
 Les k premiers éléments de nums doivent être ceux conservés.
 */
 
+// ex03_remove_element.js
 function removeElement(nums, val) {
-  // TODO : écrire ton code ici
+    let k = 0; 
+    for (let i = 0; i < nums.length; i++) {
+        if (nums[i] !== val) {
+            k++;
+        }
+    }
+    return k;
 }
+
+
 
 // --------------------
 // Tests (au moins 3)

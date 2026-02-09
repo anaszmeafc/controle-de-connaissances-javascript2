@@ -8,49 +8,72 @@ Exercice 4 — POO : Gestion de bibliothèque
 - Faire les tests obligatoires en bas
 */
 
+
+// 1 Classe Book
 class Book {
-  #isBorrowed;
-
-  constructor(title, author) {
-    this.title = title;
-    this.author = author;
-    this.#isBorrowed = false;
-  }
-
-  borrow() {
-    // TODO : si déjà emprunté -> false
-    // sinon marquer emprunté -> true
-  }
-
-  returnBook() {
-    // TODO : remettre non emprunté et retourner true
-  }
-
-  isBorrowed() {
-    // TODO : retourner true/false
-  }
+    #isBorrowed = false; // propriete prive
+    
+    constructor(title, author) {
+        this.title = title;
+        this.author = author;
+    }
+    
+    
+    borrow() {
+        if (!this.#isBorrowed) {
+            this.#isBorrowed = true;
+            return true;
+        }
+        return false;
+    }
+    
+    
+    returnBook() {
+        this.#isBorrowed = false;
+        return true;
+    }
+    
+    
+    isBookBorrowed() {
+        return this.#isBorrowed;
+    }
+    
+    
 }
 
+// 2 Classe User
 class User {
-  constructor(name) {
-    this.name = name;
-    this.borrowedCount = 0;
-  }
-
-  borrow(book) {
-    // TODO :
-    // - appeler book.borrow()
-    // - si true : borrowedCount++ et return true
-    // - sinon return false
-  }
+    constructor(name) {
+        this.name = name;
+        this.borrowedCount = 0;
+    }
+    
+    
+    borrow(book) {
+        if (book.borrow()) {
+            this.borrowedCount++;
+            return true;
+        } else {
+            return false;
+        }
+    }
+    
 }
 
+// 3 Classe Librarian 
 class Librarian extends User {
-  forceReturn(book) {
-    // TODO : forcer le retour du livre (book.returnBook())
-    // retourner true si réussi
-  }
+    
+    
+    
+    forceReturn(book) {
+        book.returnBook();
+           
+        
+        return false;
+    }
 }
+
+
 
 // --------------------
 // Tests obligatoires
