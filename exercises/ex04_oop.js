@@ -18,18 +18,23 @@ class Book {
   }
 
   borrow() {
-    // TODO : si déjà emprunté -> false
-    // sinon marquer emprunté -> true
+    if(!this.#isBorrowed){
+      this.#isBorrowed = true
+      return true
+    }
+    return false
   }
 
   returnBook() {
-    // TODO : remettre non emprunté et retourner true
+    this.#isBorrowed = false
+    return true
   }
 
   isBorrowed() {
-    // TODO : retourner true/false
+    return this.#isBorrowed
   }
 }
+
 
 class User {
   constructor(name) {
@@ -38,28 +43,36 @@ class User {
   }
 
   borrow(book) {
-    // TODO :
-    // - appeler book.borrow()
-    // - si true : borrowedCount++ et return true
-    // - sinon return false
+    if(book.borrow()){
+      this.borrowedCount++
+      return true
+    }
+    return false
   }
 }
 
 class Librarian extends User {
   forceReturn(book) {
-    // TODO : forcer le retour du livre (book.returnBook())
-    // retourner true si réussi
+    return book.returnBook()
   }
 }
 
-// --------------------
-// Tests obligatoires
-// --------------------
+const book3 = new Book("Le malade imaginaire", "Molière")
+const book4 = new Book("Dune", "Frank Herbert")
+
+const user = new User("Alice")
+const librarian = new Librarian("Benoit")
+
+console.log(user.borrow(book3))
+console.log(librarian.borrow(book3))
+console.log(librarian.forceReturn(book3))
+console.log(user.borrow(book3))
+console.log(user.borrowedCount)
+console.log(book3.isBorrowed())
 const book1 = new Book("1984", "George Orwell");
 const book2 = new Book("Le Petit Prince", "Antoine de Saint-Exupéry");
 
-const user = new User("Sara");
-const librarian = new Librarian("Mr. Smith");
+
 
 console.log("User emprunte book1:", user.borrow(book1)); // attendu: true
 console.log("Book1 emprunté ?", book1.isBorrowed()); // attendu: true
