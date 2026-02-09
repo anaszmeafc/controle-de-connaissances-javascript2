@@ -9,6 +9,7 @@ dans l'ordre lexicographique. Si nums est la dernière permutation, la transform
 
 function nextPermutation(nums) {
   // TODO : écrire ton code ici
+  //j pas capté la logique 
 }
 
 // --------------------

@@ -9,7 +9,19 @@ Les k premiers éléments de nums doivent être ceux conservés.
 
 function removeElement(nums, val) {
   // TODO : écrire ton code ici
+   var k = 0; 
+
+    for (var i = 0; i < nums.length; i++) {
+        if (nums[i] !== val) {
+            nums[k] = nums[i];
+            k=  k+1;
+        }
+    }
+
+    return k;
 }
+
+
 
 // --------------------
 // Tests (au moins 3)

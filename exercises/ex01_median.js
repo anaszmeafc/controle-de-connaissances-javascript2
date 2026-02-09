@@ -12,7 +12,20 @@ Rappel :
 
 function findMedianSortedArrays(nums1, nums2) {
   // TODO : écrire ton code ici
+    
+    var num = nums1.concat(nums2);
+
+    
+    var longeur = num.length;
+    var moy = Math.floor(longeur / 2);
+  if (longeur % 2 !== 0) {
+        return num[moy];
+    }
+    else {
+        return (num[moy - 1] + num[moy]) / 2;
+    }
 }
+
 
 // --------------------
 // Tests (au moins 3)
