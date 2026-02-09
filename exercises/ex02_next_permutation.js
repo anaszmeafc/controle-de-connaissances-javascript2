@@ -8,7 +8,24 @@ dans l'ordre lexicographique. Si nums est la dernière permutation, la transform
 */
 
 function nextPermutation(nums) {
-  // TODO : écrire ton code ici
+ let i = nums.length - 2;
+  while (i >= 0 && nums[i] >= nums[i + 1]) {
+    i--;
+  }
+  if (i >= 0) {
+    let j = nums.length - 1;
+    while (nums[j] <= nums[i]) {
+      j--;
+    }
+    [nums[i], nums[j]] = [nums[j], nums[i]];
+  }
+  let gauche = i + 1;
+  let droite = nums.length - 1;
+  while (gauche < droite) {
+    [nums[gauche], nums[droite]] = [nums[droite], nums[gauche]];
+    gauche++;
+    droite--;
+  } // TODO : écrire ton code ici
 }
 
 // --------------------
